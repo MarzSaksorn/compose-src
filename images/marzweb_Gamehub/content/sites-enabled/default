@@ -1,0 +1,12 @@
+
+#Main Server block
+server {
+	listen 81 default_server;
+    listen [::]:81 default_server;
+    server_name _;
+	add_header Link "<$scheme://$host$request_uri>; rel=\"canonical\"";
+	location /Gamehub/ {
+        alias /opt/app/;
+        index index.html;
+    }
+}
